@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>weewx-ecowitt</Name>
+  <Repository>ghcr.io/daelsc/weewx-ecowitt:latest</Repository>
+  <Registry>ghcr.io</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/daelsc/weewx-ecowitt/issues</Support>
+  <Project>https://github.com/daelsc/weewx-ecowitt</Project>
+  <Overview>WeeWX weather station software with Ecowitt/GW1000 driver pre-installed. Supports GW1000, GW1100, GW2000, WS90 and other Ecowitt devices. Uploads to PWSweather, Weather Underground, CWOP, and more.</Overview>
+  <Category>HomeAutomation: Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/daelsc/unraid-templates/main/weewx-ecowitt.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/weewx/weewx/master/src/weewx_data/skins/Seasons/favicon.ico</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <DonateText/>
+  <DonateLink/>
+  <DonateImg/>
+  <BaseImage>felddy/weewx:latest</BaseImage>
+  <Requires>Ecowitt gateway (GW1000, GW1100, GW2000, etc.) on your network. Copy weewx.conf.example from GitHub to your data path and configure before starting.</Requires>
+  <Shell>bash</Shell>
+
+  <Config Name="Data Path" Target="/data" Default="/mnt/user/appdata/weewx/data" Mode="rw" Description="WeeWX configuration and database storage" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/weewx/data</Config>
+
+  <Config Name="Timezone" Target="TZ" Default="America/Los_Angeles" Mode="" Description="Container timezone for log timestamps" Type="Variable" Display="always" Required="true" Mask="false">America/Los_Angeles</Config>
+
+</Container>
